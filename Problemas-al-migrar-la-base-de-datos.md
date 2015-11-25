@@ -35,3 +35,28 @@ select * from partediario where FUNCION not in (select distinct id from funcion)
 update partediario set FUNCION = 1 where FUNCION = 0
 ```
 
+## Partediario apuntado a obras borradas
+Nota: en este caso, comviene ver cuantas obras se borrar y crear nuevas para hacer referencia a ellas
+```sql
+select * from partediario where OBRA not in (select distinct id from obras)
+-- me tiro dos obras borradas, 14 y 24
+INSERT INTO `zweb`.`obras` (`CODIGO`, `OBRA`) VALUES ('BORRADA1', 'BORRADA');
+INSERT INTO `zweb`.`obras` (`CODIGO`, `OBRA`) VALUES ('BORRADA2', 'BORRADA2');
+-- cambiar los ID por los que corresponda
+update partediario set OBRA = 64 where OBRA = 14;
+update partediario set OBRA = 65 where OBRA = 24;
+```
+
+## Partes diarios con Operario eliminado
+**NOTA: analizar que hacer con el equipo. Son muchas partes diarios sin utilizada.**
+Para el desarrollo se creo un operario llamada "Desvinculado" y se pasaron los partes diarios a ese operario
+```sql
+-- creamos usuario receptor de todos los partes diarios extraviados
+INSERT INTO `zweb`.`operarios` (`NOMBRE`) VALUES ('DESVINCULADO');
+-- buscamos
+select * from partediario where OPERARIO not in (select distinct id from operarios);
+-- verificar que realmente no existe ningun operario con esos IDs
+select * from operarios where id in (select distinct OPERARIO from partediario where OPERARIO not in (select distinct id from operarios))
+-- actualizar NOTA: verificar que la cantidad actualizada coincide con la busqueda
+update partediario set OPERARIO = 191 where OPERARIO not in (select distinct id from operarios)
+```
