@@ -13,6 +13,15 @@ Acá los enumero y sugiero el sql para arreglarlo:
 select * from alarma where RI_ID not in (select RIID from ri)
 update alarma set RI_ID = null where RI_ID not in (select RIID from ri);
 ```
+
+## Combustible apunta a estacion de servicio borrada
+```sql 
+-- buscar cuales quedaron huerfanas
+select * from combustible where ESTACIONID not in (select id from est_servicio);
+-- Si quedaron apuntando a 1, creo una estación con ID 1
+INSERT INTO est_servicio (ID, NOMBRE) VALUES (1, 'default');
+```
+
 ## Registro_equipo apunta a equipo no existente
 
 ```sql
