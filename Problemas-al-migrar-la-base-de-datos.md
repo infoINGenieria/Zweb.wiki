@@ -8,6 +8,11 @@ Acá los enumero y sugiero el sql para arreglarlo:
 
 # Registro
 
+## Alarma apuntando a RI inexistente
+```sql
+select * from alarma where RI_ID not in (select RIID from ri)
+update alarma set RI_ID = null where RI_ID not in (select RIID from ri);
+```
 ## Registro_equipo apunta a equipo no existente
 
 ```sql
