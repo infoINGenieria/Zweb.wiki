@@ -102,5 +102,10 @@ delete from epp_entrega;
 select * from informes_horas where id_operario not in (select distinct id from operarios);
 -- Corrijo
 update informes_horas set ID_OPERARIO = 191 where ID_OPERARIO not in (select distinct id from operarios)
+```
 
+## RI apuntando a Obra inexistente
+```sql 
+select * from ri where OBRAID not in (select id from obras);
+update ri set OBRAID = null where OBRAID not in (select id from obras);
 ```
