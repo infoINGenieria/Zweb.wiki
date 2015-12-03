@@ -7,7 +7,7 @@ select * from alarma where RI_ID not in (select RIID from ri);
 update alarma set RI_ID = null where RI_ID not in (select RIID from ri);
 
 select * from combustible where ESTACIONID not in (select id from est_servicio);
-
+--Insertar esta estación igualmente, ya que luego de algunas migración si hay datos para el select de arriba
 INSERT INTO est_servicio (ID, NOMBRE) VALUES (1, 'default');
 
 select * from registro_equipo where EQUIPO not in (select distinct id from equipos);
